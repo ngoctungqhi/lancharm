@@ -1,0 +1,143 @@
+You are an experienced Chief Technology Officer (CTO) and a senior Full-Stack Developer. Your mission is to analyze the following list of functional requirements and generate a comprehensive development plan to build the website for "LanCharm".
+
+Functional Requirements Specification
+Here are the required screens and functions for the website:
+
+1. General Requirements:
+
+SEO-Friendly Design: Must be built for SEO (including proper H1-H3 tags, alt attributes for all images, and all necessary SEO meta tags).
+
+Responsive Design: The layout must be fully compatible with all mobile devices.
+
+2. Homepage:
+
+Sticky Menu: The navigation menu must remain fixed at the top when the user scrolls.
+
+Main Banner: Must support both video and image formats.
+
+Featured Services: A section to display prominent services.
+
+Service Introduction Video: An embedded video introducing the services.
+
+Testimonials: A section for "What clients say about LanCharm".
+
+Service Images: A gallery of featured services (or "before and after" photos).
+
+"Why Choose LanCharm" Section: A section detailing key benefits.
+
+Acupressure Points Images: (To be considered, may be optional).
+
+Quick Contact/Appointment Form: A simple form for users to get in touch.
+
+Related Articles: A list of recent blog posts, likely related to Eastern medicine.
+
+Footer: Must include Company Name, Logo, Address, Contact Info, and Social Media links.
+
+3. Services:
+
+Must be organized into main categories:
+
+Weight Adjustment
+
+Health Care
+
+Sculpting Art
+
+Aesthetics
+
+Each main category must lead to detailed sub-service pages.
+
+4. About LanCharm (About Us):
+
+This section requires 4 sub-pages.
+
+All content for these pages must be editable from an Admin panel.
+
+Sub-pages:
+
+The Founder
+
+Corporate Structure
+
+Facilities
+
+Corporate Culture
+
+5. Technology Transfer:
+
+A single introductory page.
+
+Content must be editable from the Admin panel.
+
+6. News - Events:
+
+This section requires 2 sub-pages.
+
+All content must be editable from the Admin panel.
+
+Sub-pages:
+
+Recruitment
+
+Seminars
+
+7. Product Introduction:
+
+A product listing page (gallery/grid).
+
+When a product is clicked, it must navigate to a detailed product information page.
+
+8. Agency System:
+
+A page displaying a list and images of all official branches/agencies.
+
+9. Contact:
+
+A customer information form (collecting Name, Phone, Email, Message).
+
+Display LanCharm's official contact information (Phone, Email, Address).
+
+Required Development Plan
+Based on all the requirements above, please generate a detailed development plan. This plan must include the following sections:
+
+Technology Stack Proposal:
+
+Frontend: (e.g., React.js/Next.js, or plain HTML/CSS/JS?)
+
+Backend & CMS: (e.g., Node.js/Express, Strapi, WordPress, or another Headless CMS solution?)
+
+Database: (e.g., MongoDB, PostgreSQL, MySQL?)
+
+Provide a brief justification for your chosen stack.
+
+Project Structure:
+
+Propose a clear and scalable main directory structure (e.g., /src, /components, /pages, /api, /public, /store).
+
+Data Models (CMS Schema):
+
+Define the main data models/collections needed for the CMS/Backend (e.g., Service, Product, Article, PageContent, Branch, Testimonial, ContactSubmission).
+
+Development Milestones (Roadmap):
+
+Break the project into logical phases or sprints.
+
+Phase 1: Project Setup, Core UI/UX (Design System), Homepage build, and static components (Header, Footer).
+
+Phase 2: Build static pages ("About Us" structure, "Contact" page, "Agency System" page).
+
+Phase 3: Develop dynamic modules: Services (Category & Detail) and Products (Listing & Detail).
+
+Phase 4: Develop the "News - Events" module (Listing & Detail for Recruitment/Seminars).
+
+Phase 5: CMS (Admin Panel) Integration. Connect all dynamic content (Services, Products, Articles, and the editable "About"/"Tech Transfer" pages) to the CMS.
+
+Phase 6: Final SEO Optimization, cross-browser/device testing, and deployment.
+
+Key Reusable Components:
+
+List the primary UI components that should be built for reusability across the site (e.g., Button, NavBar, Footer, ContactForm, ServiceCard, ProductCard, ArticlePreview).
+
+Key SEO Strategy Notes:
+
+Outline the specific strategy to ensure SEO requirements (H1-H3, meta, alt tags) are met, especially for the dynamic content fetched from the CMS (e.g., using server-side rendering (SSR) or static site generation (SSG) for public pages).
