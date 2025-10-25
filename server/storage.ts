@@ -19,6 +19,7 @@ import {
   type InsertMedia,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
+import bcrypt from "bcrypt";
 
 export interface IStorage {
   // Users
@@ -110,10 +111,11 @@ export class MemStorage implements IStorage {
   }
 
   private async seedInitialData() {
+    const hashedPassword = await bcrypt.hash('admin123', 10);
     const adminUser: User = {
       id: randomUUID(),
       username: "admin",
-      password: "$2b$10$8K1p/a0dL3k0FZ0oZ0oZ0u8K1p/a0dL3k0FZ0oZ0oZ0u8K1p/a0dL",
+      password: hashedPassword,
       isAdmin: true,
     };
     this.users.set(adminUser.id, adminUser);

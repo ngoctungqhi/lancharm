@@ -1,5 +1,7 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
+import passport from "passport";
+import bcrypt from "bcrypt";
 import { storage } from "./storage";
 import { 
   insertServiceCategorySchema,
@@ -10,9 +12,92 @@ import {
   insertBranchSchema,
   insertPageSchema,
   insertMediaSchema,
+  type User,
 } from "@shared/schema";
 
+function isAuthenticated(req: Request, res: Response, next: NextFunction) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  res.status(401).json({ message: "Unauthorized" });
+}
+
+function isAdmin(req: Request, res: Response, next: NextFunction) {
+  if (req.isAuthenticated() && (req.user as User)?.isAdmin) {
+    return next();
+  }
+  res.status(403).json({ message: "Forbidden" });
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Authentication routes
+  app.post("/api/auth/login", (req, res, next) => {
+    passport.authenticate("local", (err: any, user: User | false, info: any) => {
+      if (err) {
+        return next(err);
+      }
+      if (!user) {
+        return res.status(401).json({ message: info?.message || "Invalid credentials" });
+      }
+      req.logIn(user, (err) => {
+        if (err) {
+          return next(err);
+        }
+        return res.json({ 
+          id: user.id, 
+          username: user.username, 
+          isAdmin: user.isAdmin 
+        });
+      });
+    })(req, res, next);
+  });
+
+  app.post("/api/auth/logout", (req, res) => {
+    req.logout((err) => {
+      if (err) {
+        return res.status(500).json({ message: "Logout failed" });
+      }
+      res.json({ message: "Logged out successfully" });
+    });
+  });
+
+  app.get("/api/auth/user", (req, res) => {
+    if (req.isAuthenticated()) {
+      const user = req.user as User;
+      return res.json({ 
+        id: user.id, 
+        username: user.username, 
+        isAdmin: user.isAdmin 
+      });
+    }
+    res.status(401).json({ message: "Not authenticated" });
+  });
+
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const { username, password } = req.body;
+      
+      if (!username || !password) {
+        return res.status(400).json({ message: "Username and password required" });
+      }
+
+      const existing = await storage.getUserByUsername(username);
+      if (existing) {
+        return res.status(400).json({ message: "Username already exists" });
+      }
+
+      const hashedPassword = await bcrypt.hash(password, 10);
+      const user = await storage.createUser({ username, password: hashedPassword });
+
+      res.status(201).json({ 
+        id: user.id, 
+        username: user.username, 
+        isAdmin: user.isAdmin 
+      });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  });
   // Service Categories
   app.get("/api/service-categories", async (req, res) => {
     const categories = await storage.getServiceCategories();

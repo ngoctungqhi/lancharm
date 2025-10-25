@@ -11,6 +11,9 @@ import Products from "@/pages/Products";
 import News from "@/pages/News";
 import Agencies from "@/pages/Agencies";
 import Contact from "@/pages/Contact";
+import AdminLogin from "@/pages/admin/Login";
+import AdminDashboard from "@/pages/admin/Dashboard";
+import AdminLayout from "@/components/admin/AdminLayout";
 
 function Router() {
   return (
@@ -22,6 +25,16 @@ function Router() {
       <Route path="/news" component={News} />
       <Route path="/agencies" component={Agencies} />
       <Route path="/contact" component={Contact} />
+      
+      <Route path="/admin/login" component={AdminLogin} />
+      <Route path="/admin">
+        {() => (
+          <AdminLayout>
+            <AdminDashboard />
+          </AdminLayout>
+        )}
+      </Route>
+      
       <Route component={NotFound} />
     </Switch>
   );
